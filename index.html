@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>鸿途电商管理系统</title>
+<script src="skin.js"></script>
+<script src="storage.js"></script>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--text:#1f2937;--muted:#64748b;--line:#e5e7eb;--primary:#2563eb;--green:#16a34a;--orange:#f97316;--danger:#dc2626;--shadow:0 10px 30px rgba(15,23,42,.07)}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f7f9fc,#eef3f9);font-family:Inter,"Microsoft YaHei",Arial,sans-serif;color:var(--text)}
+.container{max-width:1240px;margin:28px auto;padding:0 20px}.hero{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;margin-bottom:20px}
+h1{font-size:26px;margin:0 0 7px}.sub{color:var(--muted);font-size:13px}.card{background:var(--card);border:1px solid rgba(226,232,240,.9);border-radius:18px;padding:20px;box-shadow:var(--shadow);margin-bottom:18px}
+h2{font-size:17px;margin:0 0 15px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}button{border:0;border-radius:10px;padding:10px 16px;font-size:13px;cursor:pointer;font-weight:650}.btn-blue{background:#2563eb;color:white}.btn-green{background:#16a34a;color:white}.btn-orange{background:#f97316;color:white}.btn-ghost{background:#f1f5f9;color:#334155}button:disabled{opacity:.5;cursor:not-allowed}
+.status{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.badge{padding:7px 11px;border-radius:999px;background:#f1f5f9;color:#475569;font-size:12px}.badge.ok{background:#dcfce7;color:#166534}.badge.warn{background:#fef3c7;color:#92400e}.badge.err{background:#fee2e2;color:#991b1b}
+.drop{border:1.5px dashed #cbd5e1;border-radius:14px;padding:24px;text-align:center;background:#f8fafc;cursor:pointer}.drop strong{display:block;margin-bottom:5px}.drop small{color:var(--muted)}
+.tree{font-family:ui-monospace,SFMono-Regular,Consolas,"Microsoft YaHei",monospace;font-size:13px;line-height:1.75;background:#f8fafc;color:#334155;border:1px solid #e2e8f0;border-radius:14px;padding:16px;max-height:500px;overflow:auto;white-space:pre-wrap}.tree .root{color:#1d4ed8;font-weight:700}
+.config-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.config-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px}.config-box textarea,.config-box input[type=text]{width:100%;border:1px solid #cbd5e1;border-radius:9px;padding:9px;font-size:13px;background:#fff}.config-box textarea{min-height:72px;resize:vertical}.style-row{display:flex;gap:9px;align-items:center}.style-preview{min-width:104px;text-align:center;border-radius:9px;padding:9px 7px;font-size:12px;border:1px solid #e2e8f0;cursor:pointer;user-select:none}.style-preview span+span{margin-left:7px}.hidden-picker{position:absolute;left:-9999px;opacity:0}
+.table-wrap{overflow:auto;max-height:420px;border:1px solid #e2e8f0;border-radius:12px}table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:9px 10px;border-bottom:1px solid #eef2f7;text-align:left;white-space:nowrap}th{background:#f8fafc;position:sticky;top:0;z-index:1}tr:nth-child(even) td{background:#fbfcfe}.empty{padding:28px;text-align:center;color:var(--muted)}.month-head{display:flex;align-items:center;gap:12px;margin-bottom:12px;padding:10px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;font-size:13px}.month-head b{font-size:13px}.month-head select{border:1px solid #cbd5e1;border-radius:8px;padding:7px 10px;background:#fff}.data-table-wrap{overflow:auto;max-height:460px;border:1px solid #e2e8f0;border-radius:12px}.data-table{min-width:1450px}.data-table th,.data-table td{text-align:center}.data-table th:first-child,.data-table td:first-child{text-align:left}.data-table thead tr.month-row th{background:#eef4ff;font-weight:700;position:static}.data-table thead tr.column-row th{position:sticky;top:0;z-index:2}.member-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.member-form-grid label{display:block;font-size:12px;color:#475569;font-weight:650;margin-bottom:5px}.member-form-grid input{width:100%;border:1px solid #cbd5e1;border-radius:9px;padding:9px;font-size:13px;background:#fff}.member-form-grid .full{grid-column:1/-1}.form-error{color:#dc2626;font-size:12px;min-height:18px;margin-top:7px}.member-tip{font-size:12px;color:#64748b;line-height:1.6}
+.modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:center;justify-content:center;padding:20px;z-index:100}.modal{width:min(900px,100%);max-height:85vh;overflow:auto;background:#fff;border-radius:18px;box-shadow:0 25px 70px rgba(0,0,0,.25);padding:20px}.modal h3{margin:0 0 8px}.modal p{font-size:13px;color:#64748b}.orphan-row{display:grid;grid-template-columns:180px 1fr 180px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #eef2f7}.orphan-row input{padding:8px;border:1px solid #cbd5e1;border-radius:8px;width:100%}.error-text{color:#dc2626;font-size:12px;min-height:16px}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:16px}
+.footer-note{font-size:12px;color:#64748b;line-height:1.7}@media(max-width:760px){.config-grid{grid-template-columns:1fr}.orphan-row{grid-template-columns:1fr}.hero{flex-direction:column}}
+
+.month-head{flex-wrap:wrap}.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.chip{background:#eef4ff;color:#1e40af;border-radius:999px;padding:4px 6px 4px 10px;font-size:12px;white-space:nowrap}.chip a{cursor:pointer;color:#64748b;margin-left:4px;padding:0 5px;font-weight:700}.chip a:hover{color:#dc2626}
+.ship-log{display:flex;flex-direction:column;gap:6px;margin:10px 0 14px}.ship-log .badge{border-radius:10px;line-height:1.6}.drop.mini{padding:16px}
+.notice{background:#fef3c7;color:#92400e;border-radius:10px;padding:9px 12px;font-size:12px;margin-bottom:12px;line-height:1.7}
+.data-table td.num{font-variant-numeric:tabular-nums}.data-table td.zero{color:#94a3b8}.data-table td.calc{font-weight:600}.hero .toolbar{flex-shrink:0}
+.rc-input{width:88px;padding:4px 6px;border:1px solid #cbd5e1;border-radius:6px;text-align:right;font:inherit;background:#fff}.rc-input:focus{outline:2px solid #93c5fd;border-color:#2563eb}
+.cy-select{padding:3px 4px;border:1px solid #cbd5e1;border-radius:6px;font:inherit;background:#fff}
+.basedate{font-size:13px;color:#475569;display:flex;align-items:center;gap:6px}.basedate input{padding:4px 6px;border:1px solid #cbd5e1;border-radius:6px;font:inherit}
+.adj-head,.adj-row{display:grid;grid-template-columns:140px 130px 1fr 56px;gap:8px;align-items:center}.adj-head{font-size:12px;color:#64748b;margin-bottom:6px}.adj-row{margin-bottom:8px}
+.adj-row input{padding:7px 9px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;min-width:0;width:100%;box-sizing:border-box;background:#fff}.adj-row input.adj-note{-webkit-appearance:none;appearance:none}.adj-row input.bad{border-color:#dc2626;background:#fef2f2}
+.adj-del{border:0;background:#fee2e2;color:#b91c1c;border-radius:8px;padding:7px 0;cursor:pointer;font:inherit;font-size:12px}.adj-total{text-align:right;margin-top:12px;font-size:14px}.adj-total b{font-size:18px}
+.adj-cell{cursor:pointer;user-select:none}.adj-cell:hover{background:#eef4ff}.data-table td.adj-cell.neg{color:#dc2626}
+.fold-h{cursor:pointer;user-select:none;display:flex;align-items:center;gap:8px}.fold-h .arrow{display:inline-block;transition:transform .15s;color:#64748b;width:14px}.fold-h.open .arrow{transform:rotate(90deg)}.fold-h:not(.open){margin-bottom:0}.fold-hint{font-size:12px;font-weight:400;color:#94a3b8;margin-left:auto}.fold-h:hover .fold-hint{color:#2563eb}
+.date-filter{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--muted,#64748b);white-space:nowrap}.date-filter input{font:inherit;min-width:118px;padding:6px 7px;border:1px solid var(--line,#dbe2ea);border-radius:8px;background:var(--panel,#fff);color:inherit}.date-filter button{padding:5px 8px}
+.acct-filter{flex:1 1 220px;max-width:320px;padding:8px 12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;font-size:13px;background:#fff;min-width:0}.acct-filter:focus{outline:2px solid #93c5fd;border-color:#2563eb}
+.notice.info{background:#eff6ff;color:#1e40af}.chip.ship-count{padding:6px 14px;cursor:pointer;user-select:none}.chip.ship-count:hover{background:#dbeafe}
+.ship-table{width:100%;border-collapse:collapse;font-size:13px}.ship-table th,.ship-table td{padding:9px 10px;border-bottom:1px solid #e5e7eb;text-align:left}.ship-table th{color:#64748b;font-weight:600;font-size:12px}.ship-table .del{border:0;background:#fee2e2;color:#b91c1c;border-radius:8px;padding:5px 12px;cursor:pointer;font:inherit;font-size:12px}
+.drop-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:760px){.drop-pair{grid-template-columns:1fr}}.drop-status{display:block;margin-top:8px;font-size:12px;color:#2563eb}
+.rs-row{display:grid;grid-template-columns:1fr 1.3fr;gap:12px;padding:12px 0;border-bottom:1px solid #e5e7eb;align-items:start}.rs-name{font-weight:600}.rs-sub{font-size:12px;color:#64748b;margin-top:4px;line-height:1.6}
+.rs-row input,.rs-row select{padding:7px 9px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;width:100%;box-sizing:border-box;margin-bottom:6px;background:#fff}
+.day-th{white-space:nowrap}.day-head{display:flex;align-items:center;justify-content:center;gap:6px}.day-btns{display:inline-flex;flex-direction:column;gap:1px}.day-btn{border:0;background:#e2e8f0;border-radius:4px;font-size:8px;line-height:1;padding:2px 6px;cursor:pointer;color:#334155}.day-btn:hover:not(:disabled){background:#bfdbfe}.day-btn:disabled{opacity:.35;cursor:default}.day-label{font-size:11px;color:#64748b;font-weight:500;margin-top:3px;text-align:center}
+.data-table td.txt{white-space:nowrap;max-width:200px;overflow:hidden;text-overflow:ellipsis}
+
+/* ===== 代理详情工作台布局 ===== */
+.container{max-width:none;width:100%;margin:18px 0;padding:0 190px 30px 28px}
+.hero{padding-right:4px}.hero h1{letter-spacing:-.5px}
+.module-rail{position:fixed;right:18px;top:18px;bottom:18px;width:150px;background:rgba(255,255,255,.94);border:1px solid #e2e8f0;border-radius:20px;box-shadow:0 12px 36px rgba(15,23,42,.09);padding:14px 10px;display:flex;flex-direction:column;gap:7px;z-index:30;backdrop-filter:blur(14px)}
+.rail-brand{font-size:12px;font-weight:800;color:#94a3b8;letter-spacing:1px;padding:8px 9px 12px;border-bottom:1px solid #eef2f7;margin-bottom:3px}
+.rail-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;color:#475569;padding:11px 10px;border-radius:12px;font-size:12px;transition:.15s}
+.rail-item span{font-size:18px;width:20px;text-align:center;color:#64748b}.rail-item b{font-weight:650}.rail-item:hover{background:#f1f5f9}.rail-item.active{background:#eaf2ff;color:#1d4ed8}.rail-item.active span{color:#2563eb}.rail-foot{margin-top:auto;padding:10px 8px 4px;color:#a0aaba;font-size:10px;text-align:center}
+.proxy-workspace{display:block}.proxy-main{min-height:580px;padding:26px 28px;margin-bottom:18px}.proxy-title-row{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}.proxy-title-row h2{font-size:24px;margin:5px 0 7px}.eyebrow{font-size:10px;font-weight:800;letter-spacing:1.8px;color:#7c91b3}.proxy-muted{color:#718096;font-size:13px;margin:0;line-height:1.6}.proxy-status{font-size:12px;color:#64748b;background:#f1f5f9;padding:8px 12px;border-radius:99px;white-space:nowrap}.proxy-search{display:flex;gap:10px;align-items:center;background:#f8fafc;border:1px solid #e5edf6;border-radius:15px;padding:13px;margin:22px 0}.proxy-search label{font-size:13px;font-weight:750;white-space:nowrap}.proxy-search input{flex:1;min-width:100px;border:1px solid #cbd5e1;border-radius:10px;padding:11px 13px;font:inherit;background:white}.proxy-search button{white-space:nowrap}.proxy-profile{display:flex;align-items:center;gap:16px;padding:19px 20px;background:linear-gradient(120deg,#eff6ff,#f8fbff);border:1px solid #dbeafe;border-radius:16px;margin-bottom:16px}.proxy-avatar{width:56px;height:56px;border-radius:17px;background:#dbeafe;color:#1d4ed8;display:grid;place-items:center;font-size:24px;font-weight:800;flex-shrink:0}.proxy-profile-main{flex:1;min-width:0}.proxy-name{font-size:20px;font-weight:800;overflow-wrap:anywhere}.proxy-subline{font-size:12px;color:#64748b;margin-top:5px;line-height:1.7}.proxy-level{padding:7px 10px;border-radius:9px;background:#fff;color:#2563eb;border:1px solid #dbeafe;font-size:12px;font-weight:750;white-space:nowrap}
+.proxy-metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0 20px}.proxy-metric{border:1px solid #e7edf5;border-radius:14px;padding:16px;background:#fff;min-width:0}.proxy-metric .metric-label{font-size:12px;color:#718096;margin-bottom:10px}.proxy-metric .metric-value{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.proxy-metric .metric-note{font-size:11px;color:#94a3b8;margin-top:7px}.proxy-section{margin-top:20px}.proxy-section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:11px}.proxy-section-head h3{font-size:15px;margin:0}.proxy-section-head span{font-size:11px;color:#94a3b8}.proxy-info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.proxy-info{background:#f8fafc;border-radius:11px;padding:12px;min-width:0}.proxy-info .k{font-size:11px;color:#7b8798;margin-bottom:7px}.proxy-info .v{font-size:13px;font-weight:700;overflow-wrap:anywhere;line-height:1.5}.proxy-table-wrap{overflow:auto;border:1px solid #e8edf4;border-radius:12px}.proxy-table{min-width:680px;width:100%;border-collapse:collapse;font-size:12px}.proxy-table th,.proxy-table td{padding:10px 12px;text-align:left;border-bottom:1px solid #eef2f7;white-space:nowrap}.proxy-table th{background:#f8fafc;color:#64748b;font-weight:700}.proxy-empty{padding:68px 20px;text-align:center;color:#94a3b8}.proxy-empty-icon{font-size:40px;color:#cbd5e1}.proxy-empty h3{color:#475569;margin:12px 0 8px}.proxy-empty p{font-size:13px;margin:0}.proxy-no-data{padding:22px;color:#94a3b8;text-align:center;font-size:12px}.module-card{display:none}.module-card.active-module{display:block}.container.module-mode .proxy-workspace{display:none}.container.module-mode .module-card.active-module{display:block}.container:not(.module-mode) .module-card{display:none}
+@media(max-width:1050px){.container{padding:0 170px 24px 18px}.proxy-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.proxy-info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.proxy-main{padding:20px}}
+@media(max-width:650px){.container{padding:0 12px 100px;margin-top:12px}.hero{flex-direction:column}.module-rail{top:auto;left:10px;right:10px;bottom:10px;width:auto;height:72px;flex-direction:row;overflow-x:auto;padding:7px;gap:4px;border-radius:17px}.rail-brand,.rail-foot{display:none}.rail-item{min-width:74px;flex-direction:column;justify-content:center;gap:3px;padding:6px;font-size:10px}.rail-item span{font-size:17px}.proxy-search{flex-wrap:wrap}.proxy-search label{width:100%}.proxy-search input{flex-basis:100%}.proxy-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.proxy-metric .metric-value{font-size:17px}.proxy-info-grid{grid-template-columns:1fr 1fr}.proxy-profile{align-items:flex-start;flex-wrap:wrap}.proxy-level{margin-left:72px}}
+/* ===== 回访名单工作流 ===== */
+
+/* ===== 代理详情：紧凑但清晰 ===== */
+.proxy-main{min-height:0;padding:16px 18px;margin-bottom:12px}
+.proxy-title-row{align-items:center;gap:10px}.proxy-title-row h2{font-size:20px;margin:2px 0 3px}.proxy-muted{font-size:12px;line-height:1.4}.proxy-status{padding:5px 9px}
+.proxy-search{gap:8px;padding:8px 10px;margin:12px 0;border-radius:10px}.proxy-search label{font-size:12px}.proxy-search input{padding:8px 10px;border-radius:8px;font-size:13px}.proxy-search button{padding:8px 10px}
+.proxy-profile{gap:11px;padding:10px 12px;border-radius:11px;margin-bottom:10px}.proxy-avatar{width:40px;height:40px;border-radius:10px;font-size:19px}.proxy-name{font-size:16px}.proxy-subline{font-size:11px;margin-top:2px;line-height:1.45}.proxy-level{padding:5px 8px;font-size:11px}
+.proxy-metric-grid{gap:7px;margin:9px 0 12px}.proxy-metric{padding:9px 10px;border-radius:9px}.proxy-metric .metric-label{font-size:11px;margin-bottom:4px}.proxy-metric .metric-value{font-size:18px;line-height:1.25}.proxy-metric .metric-note{font-size:10px;margin-top:3px}
+.proxy-section{margin-top:12px}.proxy-section-head{gap:8px;margin-bottom:6px}.proxy-section-head h3{font-size:13px}.proxy-section-head span{font-size:10px}.proxy-info-grid{gap:6px}.proxy-info{padding:7px 9px;border-radius:8px}.proxy-info .k{font-size:10px;margin-bottom:3px}.proxy-info .v{font-size:12px;line-height:1.35}.proxy-table-wrap{border-radius:8px}.proxy-table{font-size:11px;min-width:640px}.proxy-table th,.proxy-table td{padding:6px 8px}.proxy-empty{padding:36px 16px}.proxy-empty-icon{font-size:30px}.proxy-empty h3{margin:7px 0 5px}.proxy-empty p{font-size:12px}.proxy-no-data{padding:14px}.proxy-back{display:inline-flex;align-items:center;gap:5px;margin:0 0 8px;padding:5px 9px;border:1px solid #cbd5e1;border-radius:7px;background:#fff;color:#334155;font-size:11px;cursor:pointer}.proxy-back:hover{background:#f1f5f9}.proxy-account-link{color:#1d4ed8;text-decoration:underline;text-decoration-color:#bfdbfe;text-underline-offset:2px;font-weight:700;cursor:pointer}.proxy-account-link:hover{color:#1e40af;text-decoration-color:#1d4ed8}.proxy-direct-actions{display:flex;justify-content:center;padding:8px 0 2px}.proxy-direct-toggle{border:1px solid #dbe4f0;background:#f8fafc;color:#334155;border-radius:7px;padding:6px 12px;font-size:11px;font-weight:600;cursor:pointer}.proxy-direct-toggle:hover{background:#eef4fb;border-color:#c4d4e8}.proxy-table tr[hidden]{display:none}
+@media(min-width:1400px){.proxy-metric-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.proxy-info-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1050px){.proxy-main{padding:13px}.proxy-metric-grid{gap:6px}.proxy-metric{padding:8px}.proxy-metric .metric-value{font-size:16px}}
+@media(max-width:650px){.proxy-main{padding:11px}.proxy-profile{padding:9px}.proxy-metric-grid{gap:6px}.proxy-metric .metric-label{font-size:10px}.proxy-metric .metric-value{font-size:15px}.proxy-info-grid{gap:5px}.proxy-info{padding:6px 7px}.proxy-info .v{font-size:11px}}
+
+
+
+/* ===== 回访名单面板与等级控件布局修复 ===== */
+@media(max-width:650px){
+ .proxy-profile{align-items:flex-start}
+}
+
+
+/* 回访账号面板展开时，为右侧固定栏预留空间，避免遮挡左侧内容 */
+.proxy-two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 10px;align-items:start}
+.proxy-panel{border:1px solid #e7edf5;border-radius:10px;padding:6px 12px 8px;background:#fff;min-width:0}
+.proxy-panel h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;margin:2px 0 4px;padding-bottom:5px;border-bottom:1px solid #e7edf5}
+.proxy-panel h3 span{font-size:10px;font-weight:400;color:#94a3b8}
+.proxy-panel .kv{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:2px 0;border-bottom:0;padding-left:6px;padding-right:6px;border-radius:4px;font-size:12px;line-height:1.5}
+.proxy-panel .kv:nth-of-type(odd){background:#fff}.proxy-panel .kv:nth-of-type(even){background:#e8f7ec}
+.proxy-panel .kv .k{color:#718096;white-space:nowrap}
+.proxy-panel .kv .v{font-weight:700;text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.proxy-panel .kv .v.neg{color:#dc2626}
+@media(max-width:820px){.proxy-two{grid-template-columns:1fr}}
+#lockScreen{position:fixed;inset:0;z-index:9999;background:linear-gradient(135deg,#eef4ff,#f8fafc);display:flex;align-items:center;justify-content:center}
+body.unlocked #lockScreen{display:none}
+body:not(.unlocked) .container,body:not(.unlocked) .module-rail{visibility:hidden}
+#lockBox{width:min(360px,92vw);background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:26px 26px 22px;box-shadow:0 12px 40px rgba(15,23,42,.12)}
+#lockBox h2{margin:0 0 4px;font-size:18px}#lockBox p{margin:0 0 16px;font-size:12px;color:#64748b}
+#lockBox label{display:block;font-size:12px;color:#475569;margin:10px 0 4px}
+#lockBox input{width:100%;box-sizing:border-box;padding:9px 11px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
+#lockBox button{width:100%;margin-top:16px;padding:10px;border:0;border-radius:8px;background:#2563eb;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+#lockErr{color:#dc2626;font-size:12px;min-height:16px;margin-top:8px}
+body.role-limited .module-card:not(.perm-ok),body.role-limited .rail-item:not(.perm-ok),body.role-limited .ng-actions:not(.perm-ok),body.role-limited #ngRailToggle:not(.perm-ok),body.role-limited .admin-only,body.role-limited [data-on-click="backupAll()"],body.role-limited #restoreInput,body.role-limited [data-on-click="document.getElementById('restoreInput').click()"]{display:none!important}
+.valid-toggle{display:flex;flex-direction:column;gap:3px;align-self:center;align-items:flex-start;margin-right:4px}
+.valid-toggle .vt-label{font-size:11px;color:#64748b}.valid-toggle .vt-label i{font-style:normal;font-size:10px;margin-left:4px;padding:0 5px;border-radius:8px;background:#fef3c7;color:#92400e}.valid-toggle .vt-label i.auto{background:#e2e8f0;color:#475569}
+.valid-toggle .vt-btns{display:inline-flex;border:1px solid #cbd5e1;border-radius:8px;overflow:hidden}
+.vt-btn{border:0;background:#fff;color:#475569;padding:4px 12px;font:inherit;font-size:12px;cursor:pointer}
+.vt-btn+.vt-btn{border-left:1px solid #cbd5e1}.vt-btn.on-valid{background:#16a34a;color:#fff;font-weight:700}.vt-btn.on-invalid{background:#dc2626;color:#fff;font-weight:700}.vt-btn:disabled{cursor:not-allowed;opacity:.8}
+.vdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:8px;vertical-align:0;cursor:pointer}
+.vdot.v{background:#bbf7d0}.vdot.x{background:#fecaca}.vdot.ro{cursor:default}
+.vdot:not(.ro):hover{transform:scale(1.25)}
+.th-acct{user-select:none;cursor:copy}
+.th-acct-in{display:inline-flex;align-items:center;gap:6px}
+.th-chks{display:inline-flex;gap:6px;font-size:11px;font-weight:400}.th-chks label{display:inline-flex;align-items:center;gap:2px;cursor:pointer;white-space:nowrap}.th-chks input{margin:0}
+.th-filter{font:inherit;font-size:11px;padding:1px 2px;border:1px solid #cbd5e1;border-radius:5px;background:#fff;cursor:pointer}
+.acct-cell{white-space:nowrap}
+
+.bk-bar{margin:10px 0;padding:10px 14px;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;color:#92400e;font-size:13px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.rail-badge{font-style:normal;background:#dc2626;color:#fff;border-radius:9px;font-size:10px;padding:1px 6px;margin-left:6px}.ov-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px}.ov-cols h4{margin:0 0 8px}@media(max-width:900px){.ov-cols{grid-template-columns:1fr}}.data-table-wrap thead th[data-dir]::after{content:attr(data-dir);color:#2563eb}.settings-menu{position:relative;margin-left:4px}.settings-btn{font-size:18px;line-height:1;padding:7px 11px}
+.settings-pop{display:none;position:absolute;right:0;top:100%;padding-top:8px;z-index:300}
+.settings-menu:hover .settings-pop,.settings-menu.open .settings-pop{display:block}
+.settings-pop-inner{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(15,23,42,.16);padding:8px;min-width:210px;display:flex;flex-direction:column;gap:4px}
+.settings-pop-inner>.btn-ghost{width:100%;text-align:left;justify-content:flex-start;white-space:nowrap}
+.settings-sep{height:1px;background:var(--line);margin:4px 2px}.skin-box{padding:4px 4px 2px}.skin-title{font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:700}
+.skin-row{display:flex;gap:6px}.skin-opt{flex:1;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;padding:6px 4px;font-size:12px;cursor:pointer;white-space:nowrap}.skin-opt:hover{border-color:var(--primary)}.skin-opt.on{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:700}
+html.skin-dark{background:#fff;filter:invert(.93) hue-rotate(180deg)}html.skin-dark img,html.skin-dark video{filter:invert(.93) hue-rotate(180deg)}
+html.skin-dark .prog i,html.skin-dark .vt-btn.on-valid,html.skin-dark .vt-btn.on-invalid{filter:invert(.93) hue-rotate(180deg)}
+html.skin-dark .prog{background:#e5e7eb}
+html.skin-dark .prog i{background:#22d3ee}html.skin-dark .prog i.done{background:#00e676}html.skin-dark .prog i.red{background:#ff2d2d}html.skin-dark .prog i.adj{background:#ffb020}
+html.skin-dark .vt-btn.on-valid{background:#00e676;color:#00210f;box-shadow:0 0 0 2px #00e67688}
+html.skin-dark .vt-btn.on-invalid{background:#ff3b30;color:#fff;box-shadow:0 0 0 2px #ff3b3088}
+html.skin-dark .vdot{filter:invert(.93) hue-rotate(180deg);width:13px;height:13px}
+html.skin-dark .vdot.v{background:#00e676;box-shadow:0 0 0 2px #00e67666,0 0 8px #00e676}
+html.skin-dark .vdot.x{background:#ff3b30;box-shadow:0 0 0 2px #ff3b3066,0 0 8px #ff3b30}
+.cr-bar{position:relative;height:18px;background:#e5e7eb;border-radius:9px;overflow:hidden}.cr-bar i{position:absolute;left:0;top:0;bottom:0;background:#34b36b;border-radius:9px}.cr-bar span{position:relative;font-size:11px;padding-left:8px;line-height:18px}.cr-log{margin-top:10px;max-height:220px;overflow:auto;font-size:12px;color:var(--muted);background:rgba(100,116,139,.08);border-radius:8px;padding:8px;line-height:1.7}
+html.skin-dark .cr-bar i{filter:invert(.93) hue-rotate(180deg);background:#00e676}
+.exp-box{flex:none;align-self:center;display:flex;flex-wrap:nowrap;gap:8px;align-items:center;font-size:12px;white-space:nowrap}.exp-box input{width:46px;margin:0 3px;padding:2px 4px;font-size:12px}.exp-chk{border:1px solid #f59e0b;background:#fff;color:#b45309;border-radius:8px;padding:3px 10px;font:inherit;font-size:12px;cursor:pointer}.exp-chk.on{background:#f59e0b;color:#fff;font-weight:700}.exp-st{color:#b45309}
+.vt-btn.on-exp{background:#f59e0b;color:#fff;font-weight:700}.vdot.e{background:#fed7aa}.exp-tag{display:inline-block;margin-left:4px;padding:0 5px;border-radius:6px;background:#fef3c7;color:#b45309;font-size:11px;line-height:16px;font-weight:700}
+html.skin-dark .vt-btn.on-exp{filter:invert(.93) hue-rotate(180deg);background:#ffab00;color:#2b1a00}html.skin-dark .vdot.e{background:#ffab00;box-shadow:0 0 0 2px #ffab0066,0 0 8px #ffab00}html.skin-dark .exp-tag{filter:invert(.93) hue-rotate(180deg);background:#ffab00;color:#2b1a00}
+.push-wrap{position:relative;flex:none;align-self:center;display:flex;gap:8px;align-items:center;white-space:nowrap;font-size:12px}.push-btn{border:1px solid #ea580c;background:#fff;color:#c2410c;border-radius:8px;padding:3px 10px;font:inherit;font-size:12px;cursor:pointer}.push-btn.on{background:#ea580c;color:#fff;font-weight:700}
+.push-pop{position:absolute;top:100%;right:0;margin-top:8px;width:400px;white-space:normal;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(15,23,42,.18);padding:12px;z-index:80;font-size:12px;line-height:1.6;color:var(--text)}
+.push-hd{font-weight:700;margin-bottom:6px}.push-sum{background:#fff7ed;color:#9a3412;border-radius:8px;padding:5px 8px;margin-bottom:6px}.push-list{max-height:190px;overflow:auto}.push-row{padding:6px 0;border-bottom:1px dashed var(--line)}.push-row.end,.push-row.cancel{opacity:.55}.push-row .ps{color:#c2410c;font-weight:700}
+.push-form{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.push-form input{padding:2px 4px;font-size:12px}.push-form input[type=number]{width:54px}
+.push-fire{cursor:pointer;margin-left:4px;user-select:none}
+html.skin-dark .push-btn.on{filter:invert(.93) hue-rotate(180deg);background:#ff7a1a;color:#2b1000}html.skin-dark .push-fire{filter:invert(.93) hue-rotate(180deg)}
+.hero{position:sticky;top:0;z-index:90;background:var(--bg);padding:10px 8px 10px 4px;margin-top:-10px;box-shadow:0 6px 14px -10px rgba(15,23,42,.35)}
+.hc-sum{padding:8px 12px;background:rgba(100,116,139,.1);border-radius:10px;margin-bottom:8px}.hc-row{padding:8px 12px;border-bottom:1px solid var(--line);font-size:13px}.hc-row .hc-d{margin-top:3px;font-size:12px;color:var(--muted);word-break:break-all}.hc-row.bad{background:rgba(220,38,38,.07)}.hc-row.warn{background:rgba(245,158,11,.08)}
+@media(min-width:651px){.module-rail{overflow-y:auto;overflow-x:hidden;gap:2px;padding:10px 8px;scrollbar-width:thin;scrollbar-color:#94a3b8 transparent}.module-rail::-webkit-scrollbar{width:6px}.module-rail::-webkit-scrollbar-thumb{background:#94a3b8;border-radius:3px}.module-rail .rail-item{flex:none;padding:7px 9px;gap:8px;white-space:nowrap}.module-rail .rail-item span{font-size:16px}.module-rail .rail-badge{margin-left:auto}}
+html.skin-blue::after{content:"";position:fixed;inset:0;background:#d6e6fa;mix-blend-mode:multiply;pointer-events:none;z-index:2147483000}
+.plan-cell{cursor:default}.plan-cell.manual{color:#b45309;font-weight:600}.plan-cell.logged::after{content:'●';color:#d97706;font-size:7px;margin-left:3px;vertical-align:super}
+.prog-cell{min-width:110px}.prog{position:relative;height:18px;background:#e5e7eb;border-radius:9px;overflow:hidden}
+.prog i{position:absolute;left:0;top:0;bottom:0;background:#86d3a0;border-radius:9px}.prog i.done{background:#34b36b}
+.prog span{position:relative;display:block;text-align:center;font-size:12px;line-height:18px;color:#1f2937}
+
+.ng-table td{vertical-align:top;white-space:nowrap}.ng-table tr.ng-copied td{color:#94a3b8}.ng-table td.ng-reward{white-space:pre-line;line-height:1.6}.ng-th-reward{cursor:pointer;user-select:none}
+
+.help-modal{width:min(820px,100%);max-height:88vh;display:flex;flex-direction:column}.help-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.help-top h3{margin:0}
+.help-body{overflow:auto;margin-top:8px;padding-right:6px;font-size:13px;line-height:1.75;color:#334155}.help-body h4{margin:14px 0 4px;font-size:14px;color:#1d4ed8}.help-body ul{margin:0;padding-left:20px}.help-body li{margin:2px 0}
+body.role-limited .help-admin:not(.perm-ok){display:none!important}.perm-row{display:block;padding:8px 4px;font-size:14px;cursor:pointer}.perm-row input{margin-right:8px}
+.prog i.adj{background:#f6e08a}.prog i.red{background:#f7b4b4}
+
+.cg-head{text-align:center;margin:6px 0 24px}.cg-pill{display:inline-block;background:#fff7e6;color:#b7791f;border:1px solid #f5dfad;border-radius:99px;padding:7px 16px;font-size:12px}.cg-head h2{font-size:30px;color:#b91c1c;margin:12px 0 5px}.cg-head p{color:#64748b;font-size:14px}.cg-layout{display:grid;grid-template-columns:minmax(280px,.82fr) minmax(380px,1.18fr);gap:20px;align-items:start}.cg-panel{border:1px solid #e2e8f0;border-radius:16px;padding:20px;background:#fff;box-shadow:0 8px 24px rgba(15,23,42,.05)}.cg-panel h3{margin:0 0 18px;font-size:16px;color:#64748b}.cg-panel label{display:block;font-size:13px;color:#64748b;margin:15px 0}.cg-panel input,.cg-panel select{display:block;width:100%;margin-top:7px;padding:11px 12px;border:1px solid #dbe2ea;border-radius:9px;background:#f8fafc;font:inherit;color:#334155}.cg-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.cg-status{font-size:12px;color:#64748b;margin-top:12px;line-height:1.6}.cg-note{font-size:11px;color:#94a3b8;line-height:1.6}.cg-preview-wrap{min-width:0}.cg-preview{background:linear-gradient(145deg,#fffefa,#fff9e9);border:1px solid #f0dca4;border-radius:16px;padding:28px 20px;text-align:center;box-shadow:0 8px 24px rgba(180,130,20,.08);color:#334155}.cg-ribbon{display:inline-block;background:#fff1f2;border:1px solid #f4c6c8;color:#b91c1c;border-radius:5px;padding:5px 16px;font-weight:800;font-size:14px;margin-bottom:14px}.cg-preview p{font-size:15px;font-weight:650;line-height:1.9;margin:5px}.cg-preview p b{color:#b91c1c;background:#fff1f2;padding:4px 10px;border-radius:5px}.cg-level{display:inline-block;background:#f59e0b;color:#fff;padding:3px 14px;border-radius:6px}.cg-reward{max-width:420px;margin:18px auto;padding:14px 18px;border:1px solid #f1df9c;border-radius:12px;background:#fff}.cg-reward>b{display:block;padding-bottom:9px;border-bottom:1px solid #f1f5f9;margin-bottom:6px}.cg-reward div{display:flex;justify-content:space-between;padding:5px 0;font-size:13px;color:#64748b}.cg-reward strong{color:#c47b16;font-size:16px}.cg-preview .cg-blessing{font-size:13px;margin-top:16px}.cg-preview footer{border-top:1px solid #f1e6c8;margin-top:14px;padding-top:15px;color:#bd7b16;font-weight:800;font-size:14px}.cg-copy{width:100%;margin-top:12px;background:#fff;color:#334155;border:1px solid #e2e8f0;padding:14px}.module-card#congratsCard{padding:24px}@media(max-width:900px){.cg-layout{grid-template-columns:1fr}.cg-head h2{font-size:24px}}
+</style>
+</head><body>
+<div id="lockScreen"><form id="lockForm" autocomplete="off"><div id="lockBox"><h2>🌳 鸿途电商管理系统</h2><p>请输入账号和密码</p><label for="lockUser">账号</label><input id="lockUser" type="text" autocomplete="username"><label for="lockPass">密码</label><input id="lockPass" type="password" autocomplete="current-password"><div id="lockErr"></div><button type="submit">登 录</button></div></form></div>
+<div class="container">
+ <div class="hero"><div><h1>🌳 鸿途电商管理系统</h1></div><div class="toolbar"><button class="btn-blue" id="syncBtn">🔄 立即同步</button><span class="badge" id="syncStatus">尚未同步</span><span class="badge" id="whoami"></span><div class="settings-menu"><button type="button" class="btn-ghost settings-btn" title="设置" aria-haspopup="true">⚙️</button><div class="settings-pop"><div class="settings-pop-inner">
+<div class="skin-box"><div class="skin-title">🎨 皮肤设置</div><div class="skin-row"><button type="button" class="skin-opt" data-skin="light" data-on-click="setSkin('light')">☀ 白色调</button><button type="button" class="skin-opt" data-skin="dark" data-on-click="setSkin('dark')">🌙 黑色调</button><button type="button" class="skin-opt" data-skin="blue" data-on-click="setSkin('blue')">💧 浅蓝色调</button></div></div>
+<div class="settings-sep"></div>
+<button class="btn-ghost admin-only" data-on-click="openPerm()" title="管理员：设置哪些功能模块开放给 chensimin">🔐 权限配置</button><button class="btn-ghost admin-only" data-on-click="openBk()" title="设置自动备份文件夹，每天同步后自动备份">🗄 自动备份</button><button class="btn-ghost" data-on-click="backupAll()" title="导出会员表、发货数据、染色配置">💾 备份全部数据</button><button class="btn-ghost" data-on-click="document.getElementById('restoreInput').click()">📂 恢复备份</button><button class="btn-ghost" data-on-click="openHelp()" title="查看所有功能的操作说明">📖 操作说明</button><button class="btn-ghost" id="logoutBtn">🔒 退出</button><input id="restoreInput" type="file" accept=".json" hidden>
+</div></div></div></div></div>
+ <div class="proxy-workspace" id="proxyPanel">
+  <section class="card proxy-main">
+   <div class="proxy-title-row"><div><div class="eyebrow">AGENT WORKSPACE</div><h2>代理详情</h2></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end"><span class="proxy-status" id="proxyStatus">等待查询</span><div class="ng-actions"><button type="button" class="btn-blue" data-on-click="exportNewGuests()">导出新客名单</button></div></div></div>
+   <form class="proxy-search" data-on-submit="event.preventDefault();renderProxyDetail()"><label for="proxyAccount">会员账号</label><input id="proxyAccount" type="search" placeholder="输入会员账号，例如 700958" autocomplete="off"><button class="btn-blue" type="submit">查询详情</button><button class="btn-ghost" type="button" data-on-click="document.getElementById('proxyAccount').value='';renderProxyDetail()">重置</button></form>
+   <div id="proxyDetailContent"><div class="proxy-empty"><div class="proxy-empty-icon">⌕</div><h3>查询代理详情</h3><p>请输入会员账号，查看个人信息、团队规模、资金汇总及盈利数据。</p></div></div>
+  </section>
+ </div>
+ <div id="bkBar" class="bk-bar" style="display:none"></div>
+ <div id="authBar" class="bk-bar" style="display:none;background:#fef2f2;border-color:#fecaca;color:#991b1b"></div>
+ <aside class="module-rail" aria-label="功能模块">
+  <div class="rail-brand" style="display:flex;align-items:center;justify-content:space-between;gap:5px"><span>功能入口</span><button type="button" class="btn-ghost" style="padding:4px 7px;font-size:11px" id="ngRailToggle" data-on-click="toggleNewGuest()" title="切换到新客记录">▼</button></div>
+  <button class="rail-item" data-view="overviewCard" data-on-click="switchModule('overviewCard',this)"><span>⌂</span><b>总览</b></button>
+  <button class="rail-item active" data-view="proxy" data-on-click="switchModule('proxy',this)"><span>▣</span><b>代理详情</b></button>
+  <button class="rail-item" data-view="memberImportCard" data-on-click="switchModule('memberImportCard',this)"><span>♙</span><b>数据同步</b></button>
+  <button class="rail-item" data-view="congratsCard" data-on-click="switchModule('congratsCard',this)"><span>🎉</span><b>喜报生成器</b></button>
+  <button class="rail-item" data-view="treeCard" data-on-click="switchModule('treeCard',this)"><span>⌘</span><b>树形预览</b></button>
+  <button class="rail-item" data-view="detailCard" data-on-click="switchModule('detailCard',this)"><span>▤</span><b>数据明细</b></button>
+  <button class="rail-item" data-view="teamCard" data-on-click="switchModule('teamCard',this)"><span>▦</span><b>店群汇总</b></button>
+  <button class="rail-item" data-view="alertCard" data-on-click="switchModule('alertCard',this)"><span>⚠</span><b>预警清单</b><i id="alertBadge" class="rail-badge" style="display:none"></i></button>
+  <button class="rail-item" data-view="trendCard" data-on-click="switchModule('trendCard',this)"><span>〰</span><b>趋势图</b></button>
+  <button class="rail-item" data-view="configCard" data-on-click="switchModule('configCard',this)"><span>◈</span><b>染色配置</b></button>
+  <button class="rail-item" data-view="cashCard" data-on-click="switchModule('cashCard',this)"><span>¥</span><b>会员现金表</b></button>
+  <button class="rail-item" data-view="queryCard" data-on-click="switchModule('queryCard',this)"><span>⏱</span><b>区间查询</b></button>
+  <button class="rail-item admin-only" data-view="flowCard" data-on-click="switchModule('flowCard',this)"><span>📊</span><b>流量管理</b></button>
+  <button class="rail-item admin-only" data-view="hcCard" data-on-click="switchModule('hcCard',this)"><span>🩺</span><b>数据自检</b></button>
+  <button class="rail-item admin-only" data-view="crCard" data-on-click="switchModule('crCard',this)"><span>📦</span><b>逐单确认收货</b></button>
+  <button class="rail-item admin-only" data-on-click="snapOpen()" title="导出加密快照，上传云端供别人只读查看"><span>☁</span><b>云端只读快照</b></button>
+  <button class="rail-item" data-on-click="backupAll()"><span>⇩</span><b>备份全部</b></button>
+  <button class="rail-item" data-on-click="document.getElementById('restoreInput').click()"><span>⇧</span><b>恢复备份</b></button>
+  <div class="rail-foot">本地数据工作台</div>
+ </aside>
+ <div class="card module-card" id="overviewCard">
+  <h2>⌂ 总览</h2>
+  <div id="overviewBody"></div>
+ </div>
+ <div class="card module-card" id="teamCard">
+  <h2>▦ 店群汇总</h2>
+  <div class="toolbar" style="gap:12px;flex-wrap:wrap;margin-bottom:8px"><label class="basedate"><span>月份</span> <select id="teamMonth" data-on-change="teamMonthChange()"></select></label><button class="btn-green" data-on-click="exportTeams()">📥 导出店群汇总</button></div>
+  <div id="teamBody"></div>
+ </div>
+ <div class="card module-card" id="alertCard">
+  <h2>⚠ 预警清单</h2>
+  <div id="alertBody"></div>
+ </div>
+ <div class="card module-card" id="trendCard">
+  <h2>〰 趋势图</h2>
+  <div class="toolbar" style="gap:12px;flex-wrap:wrap;margin-bottom:8px"><label class="basedate"><span>范围</span> <select id="trMode" data-on-change="trendModeChange()"><option value="all">全部会员</option><option value="team">按店群</option><option value="acct">按账号子树</option></select></label><label class="basedate" id="trTeamBox" style="display:none"><select id="trTeam" data-on-change="renderTrends()"></select></label><label class="basedate" id="trAcctBox" style="display:none"><input type="text" id="trAcct" size="10" placeholder="账号" data-on-change="renderTrends()"></label><label class="basedate"><span>天数</span> <select id="trDays" data-on-change="renderTrends()"><option value="14">近 14 天</option><option value="30" selected>近 30 天</option><option value="60">近 60 天</option><option value="90">近 90 天</option></select></label><label class="basedate"><span>指标</span> <select id="trMetric" data-on-change="renderTrends()"><option value="p">盈利</option><option value="s">销售额</option><option value="q">订单数</option></select></label></div>
+  <div id="trBody"></div>
+ </div>
+ <div class="card module-card" id="congratsCard">
+  <div class="cg-head"><div class="cg-pill">⚡ 极速一键生成与自动复制</div><h2>🧧 鸿途跨境电商喜报生成器 🧧</h2><p>输入新伙伴会员ID，自动匹配新人及推荐人的新邀请码，生成喜报并一键复制。</p></div>
+  <div class="cg-layout">
+   <section class="cg-panel"><h3>🎛 控制面板</h3>
+    <label>新伙伴账号（会员ID）<input id="cgMemberId" type="text" placeholder="请输入新人的会员ID" autocomplete="off"></label>
+    <label>店铺星级（奖励自动联动）<select id="cgLevel"><option value="1">一星黄金店铺（$38）</option><option value="2">二星铂金店铺（$58）</option><option value="3">三星钻石店铺（$88）</option><option value="4">四星皇冠店铺（$128）</option><option value="5">五星尊享店铺（$188）</option></select></label>
+    <div class="cg-actions"><button class="btn-blue" id="cgGenerate">🎲 生成喜报并自动复制</button><button class="btn-ghost" id="cgClear">清空</button></div>
+    <div id="cgStatus" class="cg-status">请先完成会员数据同步。</div>
+    <p class="cg-note">账号显示规则：新伙伴账号 = 新人的“新邀请码”前两位；推荐人账号 = 新人直属上级的“新邀请码”前两位。</p>
+   </section>
+   <section class="cg-preview-wrap"><div class="cg-preview" id="cgPreview">
+    <div class="cg-ribbon">💰 💰 【财源广进 · 盛大开业】 💰 💰</div>
+    <p>恭喜新晋掘金人 <b>【X8*】</b>！</p><p>在推荐人 <b>【ZV*】</b> 的鼎力协助下，</p>
+    <p><strong class="cg-level">【一星】</strong> 黄金店铺正式开张大吉！ 👏👏</p>
+    <div class="cg-reward"><b>💎 双喜临门，福利拉满：</b><div>▪ 推荐人喜提伯乐金：<strong id="cgRefReward">$38</strong></div><div>▪ 新伙伴喜提开门红：<strong id="cgNewReward">$38</strong></div></div>
+    <p class="cg-blessing">🚀 跨境出海正当时，日进斗金不是梦！祝新店生意红红火火！</p><footer>✨ 鸿途跨境 · 共享财富红利，共创美好生活 ✨</footer>
+   </div><button class="cg-copy" id="cgCopy">📋 一键复制当前喜报文案</button></section>
+  </div>
+ </div>
+ <div class="card module-card" id="memberImportCard">
+  <h2>① 后台数据同步</h2>
+  <div class="toolbar" style="margin-bottom:10px"><label class="basedate"><input type="checkbox" id="autoSync"> 打开页面时自动同步</label><label class="basedate" title="页面开着时，隔一段时间自动同步一次；后台登录失效时会自动暂停">页面开着时 <select id="autoEvery"><option value="0">不定时同步</option><option value="10">每 10 分钟</option><option value="30">每 30 分钟</option><option value="60">每 60 分钟</option></select></label><button class="btn-ghost" id="openAdminBtn">🌐 打开后台页面（登录用）</button><label class="basedate" title="留空＝导出全部会员；只想看某个会员的分支时才填他的ID">会员导出范围（根会员ID，留空=全部） <input type="text" id="rootId" size="10" placeholder="留空"></label><label class="basedate" title="平时不用填。需要重读更早的数据时，选起始日期再点右边按钮：订单、充值、提现都会从该日起重读">全量重读起始日 <input type="date" id="backFrom"></label><button class="btn-ghost" id="sampleBtn">🧪 导出数据样本（各15条）</button><button class="btn-ghost" id="fullSyncBtn">⏬ 从该日起全量重读数据</button></div>
+  <div class="status"><span id="fileBadge" class="badge">尚未同步</span><span id="countBadge" class="badge">会员：—</span><span id="rootBadge" class="badge">根节点：—</span><span id="orphanBadge" class="badge">自动挂到 root：—</span></div>
+  <div id="shipLog" class="ship-log"></div>
+  <details style="margin-top:8px"><summary style="cursor:pointer;color:#64748b;font-size:13px">同步历史（最近 20 次）</summary><div id="syncHist" style="max-height:260px;overflow:auto"></div></details>
+ </div>
+ <div class="card module-card" id="treeCard">
+  <h2 class="fold-h" id="treeHead" data-on-click="toggleTreeCard()"><span class="arrow">▸</span>② 树型结构预览<span class="fold-hint" id="treeHint">点击展开</span></h2>
+  <div id="treeBody" style="display:none">
+  <div class="toolbar" style="margin-bottom:12px"><button class="btn-ghost" data-on-click="toggleAll(true)">展开全部</button><button class="btn-ghost" data-on-click="toggleAll(false)">折叠全部</button><button class="btn-ghost" data-on-click="renderTree()">刷新预览</button></div>
+  <div id="treePreview" class="tree"><div class="empty">同步后显示树型结构</div></div>
+  </div>
+ </div>
+ <div class="card module-card" id="detailCard">
+  <h2>③ 数据明细</h2>
+  <div class="month-head"><b>月份</b><select id="detailMonth" aria-label="月份"></select><span class="chips" id="dayChips"></span><button class="btn-ghost admin-only" data-on-click="openImp()" title="从 Excel 批量设置店群名称或月规划">📥 批量导入</button><select id="detTeam" data-on-change="renderDetail()" title="只看某个店群"></select><select id="detStatus" data-on-change="renderDetail()" title="按进度状态筛选"><option value="">全部进度</option><option value="red">🔴 今天还没出单</option><option value="adj">🟡 有折算/分段</option><option value="done">✅ 已达成 ≥100%</option><option value="ok">进行中</option></select><label class="basedate" title="提成按“基准日所在的那一期”计算，默认今天">提成基准日 <input type="date" id="baseDate"></label><input id="acctFilter" class="acct-filter" type="search" placeholder="输入账号，只看该账号及其下级" autocomplete="off" title="输入一个会员账号，下方明细只显示该账号及其所有下级；清空则显示全部"><label class="date-filter" title="优先按首充时间筛选；没有有效首充时间时使用注册时间，可精确到秒">时间区间 <input id="memberDateStart" type="datetime-local" step="1" aria-label="会员时间起始时间" title="开始时间，精确到秒"> 至 <input id="memberDateEnd" type="datetime-local" step="1" aria-label="会员时间结束时间" title="结束时间，精确到秒"><button type="button" class="btn-ghost" data-on-click="clearMemberDateFilter()">清除</button></label><span class="toolbar" style="margin-left:auto"><button class="btn-ghost" data-on-click="exportSummary()">📊 导出汇总 Excel</button></span></div>
+  <div id="unmatchedNotice"></div>
+  <div id="filterNote"></div>
+  <div class="data-table-wrap">
+   <table class="data-table">
+    <thead>
+     <tr class="month-row">
+      <th>月份</th><th id="monthCell">—</th><th colspan="18" style="text-align:right"><label style="font-weight:400;cursor:pointer;white-space:nowrap"><input type="checkbox" id="onlyProg" data-on-change="renderDetail()"> 仅显示有进度条</label></th>
+     </tr>
+     <tr class="column-row">
+      <th>会员ID</th><th>掌柜等级</th><th>店铺名称</th><th>用户姓名</th><th>账号余额</th><th>月规划盈利</th><th>月盈利进度</th><th>当月已实现盈利</th><th class="day-th"><div class="day-head"><span>当天盈利</span><span class="day-btns"><button class="day-btn" data-on-click="dayNav(1)" title="往前一天（点一下＝昨天，两下＝前天…）">▲</button><button class="day-btn" id="dayDown" data-on-click="dayNav(-1)" title="往后一天">▼</button></span></div><div class="day-label" id="dayLabel"></div></th><th>累计充值</th><th>累计提现</th><th>团队累计充值</th><th>团队累计提现</th><th>当月总销售额</th><th>团队本月已实现盈利</th><th>工资</th><th>提成</th><th title="填发薪日的尾号：填1＝每月1/11/21日发，填7＝每月7/17/27日发，填0＝10/20/30日发">提成周期</th><th title="双击单元格录入手动调整明细；仅作记录，不参与其他任何计算">手动调整</th><th>首充时间</th>
+     </tr>
+    </thead>
+    <tbody id="detailBody"></tbody>
+   </table>
+  </div>
+ </div>
+
+ <div class="card module-card" id="configCard">
+  <h2>④ ZXM 染色配置</h2>
+  <div class="config-grid">
+   <div class="config-box"><b style="font-size:12px">批量配置 A</b><textarea id="multi_1" placeholder="粘贴多个匹配词，空格、逗号或换行分隔"></textarea><div class="style-row"><div id="preview_multi_1" class="style-preview" style="background:#ffe5e5;color:#000"><span data-on-dblclick="triggerColor('bg_multi_1')">示例</span><span data-on-dblclick="triggerColor('font_multi_1')">样式</span></div></div><input id="bg_multi_1" class="hidden-picker" type="color" value="#ffe5e5"><input id="font_multi_1" class="hidden-picker" type="color" value="#000000"></div>
+   <div class="config-box"><b style="font-size:12px">批量配置 B</b><textarea id="multi_2" placeholder="粘贴多个匹配词，空格、逗号或换行分隔"></textarea><div class="style-row"><div id="preview_multi_2" class="style-preview" style="background:#fea9a9;color:#000"><span data-on-dblclick="triggerColor('bg_multi_2')">示例</span><span data-on-dblclick="triggerColor('font_multi_2')">样式</span></div></div><input id="bg_multi_2" class="hidden-picker" type="color" value="#fea9a9"><input id="font_multi_2" class="hidden-picker" type="color" value="#000000"></div>
+  </div>
+  <div id="singleGrid" class="config-grid" style="margin-top:12px"></div>
+  <div class="toolbar" style="justify-content:flex-end;margin-top:15px;gap:12px;flex-wrap:wrap"><label class="basedate" title="填一个会员账号，只导出他和他的整个团队；留空导出整棵树">指定会员（留空=整棵树） <input type="text" id="zxmAccount" size="12" placeholder="如 700997" autocomplete="off"></label><label class="basedate" title="自己余额为0、且名下没有余额不为0的下级，才会被去掉；自己为0但下级有余额的会保留"><input type="checkbox" id="zxmFilter" data-on-change="zxmExclusive('zxmFilter')"> 去0会员（余额为0且下级也全为0）</label><label class="basedate" title="只保留被标记为有效的会员（累计充值≥500，或手动标为有效）；为了不把树砍断，有效会员的上级（含无效、余额为0的）仍会保留"><input type="checkbox" id="zxmFilterValid" data-on-change="zxmExclusive('zxmFilterValid')"> 去无效会员（仅保留有效会员及其上级链）</label><span style="flex:1"></span><button class="btn-green" id="exportBtn" data-on-click="exportZXM()" disabled>⚡ 生成并下载 ZXM 文件</button></div>
+ </div>
+
+ <div class="card module-card" id="cashCard">
+  <h2>⑤ 会员现金表</h2>
+  <div class="toolbar" style="gap:12px;flex-wrap:wrap"><label class="basedate"><span>查询方式</span> <select id="cashMode" data-on-change="cashModeChange()"><option value="acct">按账号</option><option value="team">按店群名称</option></select></label><label class="basedate" id="cashTeamBox" style="display:none" title="输入关键字筛选候选项，必须选中其中一个店群才能查询"><span>店群名称（输入关键字，从下拉里选一个）</span> <input type="text" id="cashTeam" size="16" list="cashTeamList" placeholder="如 星辰" autocomplete="off"><datalist id="cashTeamList"></datalist></label><label class="basedate" id="cashExclBox" style="display:none" title="默认含店群负责人的整棵子树；勾选后剔除下级里单独改过店群名称的分支"><input type="checkbox" id="cashExcl" data-on-change="cashRefreshGroup()"> 剔除独立分支</label><label class="basedate" id="cashAcctBox" title="填一个会员账号，查询/导出他和他的整个团队；留空=全部会员"><span>指定会员（留空=全部）</span> <input type="text" id="cashAccount" size="12" placeholder="如 700997" autocomplete="off"></label><label class="basedate" title="勾选后只统计并显示有效会员，以及近 3 个自然日内注册的会员（无论是否充值）；子树排序也按这个口径计数"><input type="checkbox" id="cashOnlyValid" data-on-change="cashRefresh()"> 仅有效</label><label class="basedate"><span>时间段 开始</span> <input type="datetime-local" step="1" id="cashStart"></label><label class="basedate"><span>结束</span> <input type="datetime-local" step="1" id="cashEnd"></label><label class="basedate" title="勾选后，统计从最初一直累计到“结束”时间（忽略开始时间）。改动后请重新点“查询”"><input type="checkbox" id="cashSum"> 加总</label><button type="button" class="btn-ghost" data-on-click="cashClearRange()" title="清空时间段 = 显示全生命周期">清除</button><button class="btn-blue" id="cashQueryBtn">🔍 查询</button><button class="btn-green" id="cashExportBtn">📥 导出现金表 Excel</button><button class="btn-green" data-on-click="cspOpen()" title="指定账号或店群后使用：可选择哪些分支单独成表">📑 导出分表版 Excel</button></div>
+  <div id="cashResult"></div>
+ </div>
+
+<div class="card module-card admin-only" id="flowCard">
+  <h2>⑭ 流量管理（批量）</h2>
+  <div id="flowBanner"></div>
+  <div style="font-size:13px;color:var(--muted);margin-bottom:10px">批量给会员增加或减少流量：幅度可正可负（如 +50% 或 -50%），按开始日当天的日规划锁定每天加减额。月目标始终是原规划（如 249）不变；流量调整当天多赚/少赚的部分会从“进度”里剔除（如推流每天 +2，当天实际收入先扣 2 再计入进度），剩余天数的日均也按剔除后的进度来算，所以规划不会因推流或限流被重算。“本月实际已实现收益”仍显示纯真实收益。先“预览”，确认后再“执行”；每次操作是一个批次，可整批撤销。</div>
+  <div class="toolbar" style="gap:12px;flex-wrap:wrap;align-items:flex-end"><label class="basedate"><span>选择会员方式</span> <select id="flowSel" data-on-change="flowMode()"><option value="sub">按账号（子树）</option><option value="team">按店群</option><option value="valid">按成为有效会员的时间段</option><option value="list">手动账号列表</option><option value="all">全部会员（配合下面的筛选条件）</option></select></label>
+   <span id="flowBox_sub" style="display:flex;gap:10px;flex-wrap:wrap"><label class="basedate"><span>账号</span> <input type="text" id="flowAcct" size="12" placeholder="如 700831" autocomplete="off"></label><label class="basedate"><span>范围</span> <select id="flowScope"><option value="self">含本人及整棵子树</option><option value="nos">不含本人</option><option value="kids">仅直属下级</option></select></label></span>
+   <span id="flowBox_team" style="display:none;gap:10px;flex-wrap:wrap"><label class="basedate"><span>店群名称</span> <input type="text" id="flowTeam" size="16" list="flowTeamList" placeholder="输入关键字，从下拉里选" autocomplete="off"><datalist id="flowTeamList"></datalist></label><label class="basedate"><input type="checkbox" id="flowExcl"> 剔除独立分支</label></span>
+   <span id="flowBox_valid" style="display:none;gap:10px;flex-wrap:wrap"><label class="basedate"><span>成为有效 从</span> <input type="date" id="flowVF"></label><label class="basedate"><span>到</span> <input type="date" id="flowVT"></label><label class="basedate" title="有效台账里没有具体日期的早期有效会员"><input type="checkbox" id="flowLegacy"> 含最早台账（无具体日期）</label></span>
+   <span id="flowBox_list" style="display:none"><label class="basedate"><span>账号列表（换行/逗号分隔）</span> <textarea id="flowList" rows="3" cols="26"></textarea></label></span>
+   <label class="basedate"><span>排除账号（可选）</span> <input type="text" id="flowExclude" size="18" placeholder="空格/逗号分隔" autocomplete="off"></label></div>
+  <details style="margin-top:10px"><summary style="cursor:pointer;font-size:13px;color:var(--muted)">更多筛选条件（在上面选出的人里再取交集，留空=不限）</summary>
+   <div class="toolbar" style="gap:10px;flex-wrap:wrap;align-items:flex-end;margin-top:8px">
+    <label class="basedate"><span>余额 从</span> <input type="number" id="fBalMin" style="width:90px"></label><label class="basedate"><span>到</span> <input type="number" id="fBalMax" style="width:90px"></label>
+    <label class="basedate"><span>本月规划 从</span> <input type="number" id="fPlanMin" style="width:90px"></label><label class="basedate"><span>到</span> <input type="number" id="fPlanMax" style="width:90px"></label>
+    <label class="basedate"><span>本月完成率% 从</span> <input type="number" id="fPctMin" style="width:80px"></label><label class="basedate"><span>到</span> <input type="number" id="fPctMax" style="width:80px"></label>
+    <label class="basedate"><span>连续无订单 ≥ 天</span> <input type="number" id="fIdle" min="0" style="width:80px"></label>
+    <label class="basedate"><span>注册日期 从</span> <input type="date" id="fRegF"></label><label class="basedate"><span>到</span> <input type="date" id="fRegT"></label>
+    <label class="basedate"><span>掌柜等级</span> <select id="fLevel"><option value="">不限</option><option value="0">见习掌柜</option><option value="1">铜牌掌柜</option><option value="2">银牌掌柜</option><option value="3">金牌掌柜</option><option value="4">钻石掌柜</option><option value="5">星耀掌柜</option><option value="6">王者掌柜</option><option value="7">皇冠掌柜</option><option value="8">全球合伙人</option><option value="9">首席合伙人</option><option value="10">全球联席主席</option></select></label>
+    <label class="basedate"><span>当前流量记录</span> <select id="fHas"><option value="">不限</option><option value="yes">已有进行中/未开始的</option><option value="no">没有</option></select></label>
+    <label class="basedate"><span>体验会员</span> <select id="fExp"><option value="">不限</option><option value="only">仅体验</option><option value="no">排除体验</option></select></label>
+    <label class="basedate"><span>有效性</span> <select id="fValid"><option value="">不限</option><option value="yes">仅有效</option><option value="no">仅无效</option></select></label>
+   </div></details>
+  <div class="toolbar" style="gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px"><span style="font-size:13px;color:var(--muted)">常用条件：</span><select id="flowPreset" data-on-change="flowPresetLoad()"></select><input type="text" id="flowPresetName" size="14" placeholder="给当前条件起名"><button class="btn-ghost" data-on-click="flowPresetSave()">💾 保存</button><button class="btn-ghost" data-on-click="flowPresetDel()">🗑 删除所选</button></div>
+  <div class="toolbar" style="gap:12px;flex-wrap:wrap;align-items:flex-end;margin-top:10px"><label class="basedate"><span>调整方式</span> <select id="flowKind" data-on-change="flowKindUi()"><option value="percent">按幅度 %</option><option value="fixed">固定金额（元/天）</option></select></label><label class="basedate"><span id="flowPctLab">幅度 %（可负）</span> <input type="number" id="flowPct" step="any" placeholder="如 50 或 -50" style="width:110px"></label><label class="basedate"><input type="checkbox" id="flowRand" data-on-change="flowKindUi()"> 随机</label><label class="basedate" id="flowPct2Lab" style="display:none"><span>最大幅度 %</span> <input type="number" id="flowPct2" step="any" style="width:110px"></label><label class="basedate"><span>开始日</span> <input type="date" id="flowS"></label><label class="basedate"><span>结束日</span> <input type="date" id="flowE"></label><label class="basedate"><span>遇到同期已有记录</span> <select id="flowMd"><option value="add">叠加</option><option value="replace">替换</option></select></label><label class="basedate"><span>批次备注（必填）</span> <input type="text" id="flowNote" size="22" placeholder="为什么这么调"></label>
+   <button class="btn-ghost" data-on-click="flowPreview()">🔍 预览</button><button class="btn-blue" data-on-click="flowApply()">✅ 执行批量调整</button></div>
+  <div id="flowPrev" style="margin-top:12px"></div>
+  <h4 style="margin:16px 0 6px">批次记录</h4><div id="flowBatches" class="proxy-table-wrap"></div>
+ </div>
+ <div class="card module-card admin-only" id="hcCard">
+  <h2>⑬ 数据自检</h2>
+  <div style="font-size:13px;color:var(--muted);margin-bottom:10px">一键检查会员树、团队合计、有效台账、体验/流量管理记录、规划数据、订单数据、同步和存储状态，提前发现数据不一致。只读，不会修改任何数据。</div>
+  <div class="toolbar"><button class="btn-blue" data-on-click="hcRun()">🩺 开始自检</button></div>
+  <div id="hcOut" style="margin-top:12px"></div>
+ </div>
+ <div class="card module-card admin-only" id="crCard">
+  <h2>⑫ 逐单确认收货（定时）</h2>
+  <div style="font-size:13px;color:var(--muted);margin-bottom:10px">输入一个会员账号，插件会读取它整棵子树的账号，到后台“待确认收货”订单里找出这些会员店铺的订单，<b>随机排序</b>后从上往下排队，<b>每次只确认 1 单</b>，两单之间的间隔在你设定的区间里随机取（如 30~60 分钟，就会随机取 45 分钟这样的值）。没有待确认订单时自动待命，有新订单继续；掉线、断网或插件正在同步时自动挂起，恢复后继续。<b>请保持本页面（插件窗口）开着；关闭后重新打开，任务可继续。确认收货后无法撤回。</b></div>
+  <div class="toolbar" style="gap:12px;flex-wrap:wrap;align-items:flex-end"><label class="basedate"><span>起始账号</span> <input type="text" id="crRoot" size="12" placeholder="如 700830" autocomplete="off"></label><label class="basedate"><span>每单间隔</span> <input type="number" id="crIvMin" value="30" min="1" style="width:64px"> ~ <input type="number" id="crIvMax" value="60" min="1" style="width:64px"> <select id="crIvUnit"><option value="s">秒</option><option value="m" selected>分钟</option></select></label><label class="basedate" title="可不填=全天；例如 9 到 23 只在 9:00~23:00 之间确认"><span>只在几点到几点执行（可选）</span> <input type="number" id="crHF" min="0" max="23" style="width:56px" placeholder="从"> ~ <input type="number" id="crHT" min="0" max="24" style="width:56px" placeholder="到"></label><label class="basedate" title="按订单号随机排好队后逐单确认；每隔这么久重新读一份最新的待确认订单"><span>每隔几分钟重新读取订单</span> <input type="number" id="crRescan" value="5" min="1" max="120" style="width:64px"></label><button class="btn-ghost" data-on-click="crPreview()">🔍 预览队列</button><button class="btn-blue" data-on-click="crStart()">▶ 开始</button></div>
+  <div id="crPrev" style="margin-top:8px;font-size:13px"></div>
+  <div id="crStatus" style="margin-top:14px"></div>
+  <details style="margin-top:14px"><summary style="cursor:pointer;font-size:13px;color:var(--muted)">接口试验：真实确认上面这个账号子树里随机排在最前的 1 单</summary><div class="toolbar" style="gap:8px;margin-top:8px"><button class="btn-ghost" data-on-click="crTest()">试确认 1 单</button><button class="btn-ghost" data-on-click="crDiag()">⏱ 测速诊断（只读）</button></div><div id="crTestOut" style="margin-top:6px;font-size:12px;word-break:break-all"></div></details>
+ </div>
+ <div class="card module-card" id="queryCard">
+  <h2>⑥ 区间查询（充值 / 提现 / 注册人数）</h2>
+  <div class="toolbar" style="gap:12px;flex-wrap:wrap"><label class="basedate"><span>会员账号（留空=全部）</span> <input type="text" id="qAccount" size="12" placeholder="如 700997" autocomplete="off"></label><label class="basedate"><span>开始</span> <input type="datetime-local" step="1" id="qStart"></label><label class="basedate"><span>结束</span> <input type="datetime-local" step="1" id="qEnd"></label><button class="btn-blue" id="qBtn">🔍 查询</button></div>
+  <div id="qResult" style="margin-top:12px"></div>
+ </div>
+ <div class="card module-card" id="newGuestCard">
+  <h2>⑦ 新客记录</h2>
+  <div class="toolbar" style="gap:12px;flex-wrap:wrap"><label class="basedate" title="留空=全部会员"><span>账号子树（留空=全盘）</span> <input type="text" id="ngRoot" size="12" placeholder="如 700831" autocomplete="off"></label><label class="basedate"><span>起始日期（当天 0 点起）</span> <input type="date" id="ngStart"></label><label class="basedate"><span>查看历史</span> <select id="ngHist" data-on-change="ngHistChange()"><option value="">今天（当前）</option></select></label><button class="btn-blue" id="ngFetchBtn" data-on-click="fetchNewGuests()">🔍 按此条件抓取</button><button class="btn-green" data-on-click="exportNewGuests()">📥 导出新客名单</button><button class="btn-ghost" data-on-click="rebuildCache()" title="清掉本机缓存并重新全量拉取（手动设置的数据不会删除）">♻ 重建缓存</button></div>
+  <div id="ngStatus" class="footer-note" style="margin:8px 0"></div>
+  <div class="proxy-table-wrap"><table class="proxy-table ng-table"><thead><tr><th>新客账号</th><th>推荐人账号</th><th>首充金额</th><th>备注</th><th class="ng-th-reward" title="双击：批量复制奖励（当天首次复制全部，之后只复制未复制过的）" data-on-dblclick="copyRewards()">奖励（双击复制）</th></tr></thead><tbody id="ngBody"></tbody></table></div>
+ </div>
+
+<div class="modal-backdrop" id="snapModal">
+ <div class="modal" style="width:min(560px,100%)">
+  <div class="help-top"><h3>☁ 云端只读快照</h3><button type="button" class="btn-ghost" data-on-click="snapClose()">关闭 ✕</button></div>
+  <div style="margin:8px 0;font-size:13px;color:#64748b;line-height:1.7">把当前全部数据加密成 <b>snapshot.json</b>。云端只存密文，别人必须输入这里设置的密码，才能在只读网页版里看到数据。</div>
+  <label class="basedate"><span>快照密码（至少 8 位）</span> <input type="password" id="snapPw" autocomplete="new-password" style="width:100%"></label>
+  <label class="basedate" style="margin-top:8px"><span>再输入一次</span> <input type="password" id="snapPw2" autocomplete="new-password" style="width:100%"></label>
+  <div class="toolbar" style="margin-top:12px"><button class="btn-blue" data-on-click="snapExport()">🔐 加密并导出文件</button></div>
+  <details style="margin-top:14px"><summary style="cursor:pointer;font-size:13px;font-weight:600">⚙ 自动上传到 GitHub（同步完成后自动更新云端）</summary>
+   <div style="font-size:12px;color:#64748b;line-height:1.7;margin:8px 0">令牌只保存在这台电脑的浏览器里；请只给它<b>这一个仓库</b>的“Contents：读写”权限。上面设置的快照密码也会保存在本机，用于自动加密。每次上传只保留最新一次提交，仓库不会越传越大。</div>
+   <div class="toolbar" style="gap:10px;flex-wrap:wrap"><label class="basedate"><span>GitHub 用户名</span> <input type="text" id="snapOwner" size="14" placeholder="如 kkzyyz"></label><label class="basedate"><span>仓库名</span> <input type="text" id="snapRepo" size="14" placeholder="如 hongtuvip"></label><label class="basedate"><span>分支</span> <input type="text" id="snapBranch" size="8" value="main"></label><label class="basedate"><span>文件名</span> <input type="text" id="snapPath" size="14" value="snapshot.json"></label></div>
+   <label class="basedate" style="margin-top:8px"><span>访问令牌（Fine-grained token）</span> <input type="password" id="snapToken" autocomplete="off" style="width:100%" placeholder="github_pat_..."></label>
+   <div class="toolbar" style="gap:12px;margin-top:8px;flex-wrap:wrap"><label class="basedate"><input type="checkbox" id="snapAuto"> 每次同步成功后自动上传</label><label class="basedate"><span>最短间隔（分钟）</span> <input type="number" id="snapMin" value="30" min="5" style="width:70px"></label></div>
+   <div class="toolbar" style="margin-top:10px"><button class="btn-ghost" data-on-click="snapSaveCfg()">💾 保存设置</button><button class="btn-blue" data-on-click="snapTestUpload()">⬆ 保存并立即上传一次</button></div>
+   <div id="snapLast" style="margin-top:8px;font-size:12px"></div>
+  </details>
+  <div id="snapMsg" style="margin-top:10px;font-size:13px"></div>
+ </div>
+</div>
+<div class="modal-backdrop" id="permModal">
+ <div class="modal" style="width:min(460px,100%)">
+  <div class="help-top"><h3>🔐 权限配置（chensimin）</h3><button type="button" class="btn-ghost" data-on-click="closePerm()">关闭 ✕</button></div>
+  <div style="margin:8px 0;font-size:13px;color:#64748b;line-height:1.7">勾选的模块会开放给 chensimin 使用；改动立即保存，chensimin 下次登录（或刷新页面）后生效。代理详情与顶部“立即同步”始终开放；备份/恢复、全量重读、重建缓存、手动修改（规划盈利、有效标记、手动调整）等始终仅管理员可用。</div>
+  <div id="permBody"></div>
+  <div style="display:flex;gap:8px;margin-top:10px"><button type="button" class="btn-ghost" data-on-click="permAll(true)">全部开放</button><button type="button" class="btn-ghost" data-on-click="permAll(false)">全部关闭</button></div>
+ </div>
+</div>
+<div class="modal-backdrop" id="helpModal">
+ <div class="modal help-modal">
+  <div class="help-top"><h3>📖 操作说明</h3><button type="button" class="btn-ghost" data-on-click="closeHelp()">关闭 ✕</button></div>
+  <div class="help-body">
+   <h4>总览</h4>
+   <ul><li>会员现金表“📑 导出分表版 Excel”：指定账号（或店群）后点它，会列出该团队的一级分支（下级里店群名称与上级不同的负责人及其子树）；勾选的分支在所属表里出一行绿色汇总并单独成一个 sheet，可继续勾选它的下一级分支；没勾选的分支成员直接列在所属表明细里。“加总”勾选后，统计从最初累计到结束时间。</li><li class="help-admin">“🩺 数据自检”（仅管理员）：一键检查会员树、团队合计、有效台账、体验/流量管理、规划、订单、同步和存储状态，只读不改数据。页面开着跨过零点时，会自动按新日期刷新数据。</li><li class="help-admin">流量管理（仅管理员）：代理详情里点“📊 流量管理”可给单个会员添加多条记录（幅度 % 可正可负，-100~1000；开始日不能早于今天）。每天加减额 = 开始日当天的日均规划（月规划÷当月天数）× 幅度，开始日锁定，多条叠加；只做记录和展示，不影响月目标和进度条；到期自动失效。数据明细“月规划盈利”后显示 🔥（净增加）/🧊（净减少）/⚖️（相抵），双击跳到代理详情。左侧“📊 流量管理”板块可批量操作：按账号子树 / 店群 / 成为有效的时间段 / 账号列表选人，预览后执行，每次是一个批次，可整批撤销，并可导出“明天规划清单”。双击复制共 5 列：账号/余额/掌柜等级/标准日均（不含任何流量调整）/明天的推流额。</li><li class="help-admin">体验会员（仅管理员）：在代理详情把会员手动设为“有效”后，旁边出现“☐ 体验”。勾选并设置天数后，从“勾选日（可用“容差”往前追溯 N 天）起的第一个有订单日”算第 1 天，连续 N 个自然日；体验期内不计入有效会员和增长率（团队信息里单独显示“含体验人数”），到期后自动清除手动有效、回到按充值自动判定。首单日期以同步到的订单数据为准，勾选后需同步一次；中途取消勾选也回到自动判定。</li><li class="help-admin">“📦 逐单确认收货”（仅管理员）：输入一个账号，读取它整棵子树，在后台“待确认收货”订单里找出这些会员店铺的订单，随机排序后依次、每隔你设定的随机间隔确认 1 单；没有待确认订单时待命，掉线/断网/正在同步会自动挂起并恢复，任务进度保存在本机。</li><li>右上角“⚙️”齿轮（鼠标移上去即展开）里收纳了权限配置、自动备份、备份/恢复、操作说明、退出，以及“🎨 皮肤设置”：白色调 / 黑色调（夜间）/ 浅蓝色调（护眼），选择后自动记住。</li><li>本系统借用你在本浏览器里已登录的后台身份，自动同步会员、订单和店铺，按上级关系建立树型结构（以 root 为根），汇总每日盈利，并可导出 .zxm 文件。使用前请先在本浏览器里登录后台。</li><li>数据保存在本浏览器的扩展存储中；换电脑请先用右上角“备份全部数据”，再在新电脑“恢复备份”。</li></ul>
+   <h4>数据同步</h4>
+   <ul><li>点“立即同步”：会员和店铺整份更新；订单只读取比上次时间戳更新的增量（首次从上个月 1 号起全量），已汇总的订单不会重复读取。</li><li>已读订单、充值、提现后来改了状态（如取消、驳回）不会自动修正，需要时用“从该日起全量重读数据”：选一个起始日，订单、充值、提现都会从该日起重读并覆盖，更早的沿用缓存。</li><li>同步用的是已登录的后台身份，登录失效时（约几天一次）重新登录后台再点“立即同步”即可。</li></ul>
+   <h4>数据明细：盈利与销售</h4>
+   <ul><li>已实现盈利 = Σ 每笔有效订单的“预计利润”（订单行里已是该行合计，不再乘数量）；总销售额 = Σ 订单“总价”。</li><li>订单状态含“取消 / 退款 / 关闭”的不计入，“刷单”类型照常计入；按订单创建时间的日期归属（后台北京时间）。</li><li>团队 = 本人 + 会员树下所有下级。累计充值 ≥ 500 为有效会员（代理详情里可手动改为有效/无效）。</li><li>团队累计充值/提现 = 本人 + 整棵子树之和。</li></ul>
+   <h4>账号余额与店铺</h4>
+   <ul><li>账号余额 = 后台“总余额 + 商品总价值”。</li><li>店铺名称来自后台店铺列表（按店主ID对应会员ID）。</li></ul>
+   <h4>工资、提成与掌柜等级</h4>
+   <ul><li>掌柜等级按有效人数和直推人数实时计算；工资 = 掌柜等级对应的保底工资（见习掌柜为 0）。</li><li>提成 = 团队（不含本人）在“提成基准日所在那一期”的已实现盈利 × 等级比例，无级差。</li><li>提成周期填发薪日尾号（默认 7：每月 7/17/27 日发，每期为上一发薪日次日~本次发薪日）。基准日默认今天，可改成过去的日期查看历史某一期；鼠标悬停提成可看区间明细。</li></ul>
+   <h4 class="help-admin" data-help="trendCard">趋势图</h4>
+   <ul class="help-admin" data-help="trendCard"><li>范围可选全部会员 / 某个店群 / 某账号子树，指标可选盈利 / 销售额 / 订单数，天数 14~90。图一是每日曲线，图二是有效会员累计数（用有效会员台账，台账开始记录前的有效会员都计入起点），图三是本月各店群的累计盈利对比（前 6 名）。鼠标悬停圆点可看具体数值。</li></ul>
+   <h4 class="help-admin" data-help="overviewCard">总览</h4>
+   <ul class="help-admin" data-help="overviewCard"><li>登录后的首页：本月总充值 / 总提现 / 总现金（充值 − 提现，不乘 0.9）、今日出单人数、新增注册与新增有效、本月增长率（（现在有效人数 − 月初有效人数）÷ 月初有效人数，分母 0 按 1；月初人数取有效会员台账，早于台账起点的月份显示 0.00%），规划完成率最低 10 名、今天还没出单的有规划会员、本月盈利前 5 的店群、预警汇总。点账号直接打开代理详情。</li></ul>
+   <h4 class="help-admin" data-help="teamCard">店群汇总</h4>
+   <ul class="help-admin" data-help="teamCard"><li>每个店群一行：人数、有效人数、本月销售额/盈利、今日盈利、月规划合计、规划完成率、累计充提差、本期新增有效、余额合计，另有“未设置店群”一行和合计。每个会员只归属于继承后的有效店群，所以各行之和=合计。点表头排序，点店群名称到会员现金表看明细，可导出 Excel。</li></ul>
+   <h4 class="help-admin" data-help="alertCard">预警清单</h4>
+   <ul class="help-admin" data-help="alertCard"><li>集中列出需要关注的会员：连续 N 天无订单、规划进度落后、大额提现、余额大降、团队增长停滞（代理连续 N 个周期增长率低于阈值，用有效会员台账，无法追溯的周期不判断）。阈值可以在页面上调整并“应用”，点某个类型只看该类（再点一次回到全部），可导出；左侧入口上的红点是当前预警总数。提现与余额事件来自每次同步的前后对比，升级后才开始记录。只提醒，不会改动任何规划。</li></ul>
+   <h4 class="help-admin">自动备份</h4>
+   <ul class="help-admin"><li>右上角齿轮菜单里的“🗄 自动备份”选择一个文件夹（可以是网盘同步文件夹），之后每天第一次同步成功会自动备份一份，只保留最近 7 份。重新打开浏览器后需要点一次“授权并立即备份”（浏览器的安全限制）。超过 7 天没有任何备份、或超过 2 天没有备份，页面顶部会提醒。备份文件和“备份全部数据”导出的一致，可用“恢复备份”还原。</li></ul>
+   <h4 class="help-admin">批量导入、数据明细筛选与排序</h4>
+   <ul class="help-admin"><li>数据明细的“📥 批量导入”：从 Excel 批量设置店群名称（账号 + 店群名称，留空跳过，填“清除”清除本人设置）。先预览，有问题的行不会导入，可下载模板。</li><li>数据明细里可以按店群、按进度状态（今天没出单 / 有折算 / 已达成 / 进行中）筛选；点击数值列表头排序（再点反向，第三次恢复树型顺序），导出 Excel 也按当前筛选和排序。</li></ul>
+   <h4 class="help-admin" data-help="newGuestCard">新客记录历史</h4>
+   <ul class="help-admin" data-help="newGuestCard"><li>每天的新客名单和“已复制”状态会保留最近 45 天，在“查看历史”里选日期回看（只读，可导出，不能复制/抓取）；选回“今天（当前）”恢复。</li></ul>
+   <h4 class="help-admin">同步更稳</h4>
+   <ul class="help-admin"><li>同步有失败项时会在 10 秒后自动重试一次；数据同步页有“同步历史”（最近 20 次的结果）；后台登录失效时页面顶部会出现红色提示并暂停定时同步；可选“页面开着时每 10/30/60 分钟自动同步”。</li></ul>
+   <h4>月规划盈利与月盈利进度</h4>
+   <ul><li>月规划盈利按账号余额自动生成：1000~1500→249，1500~2500→375，2500~3500→624，3500~5000→873，5000 及以上→1248；余额不足 1000 显示“……”，仅对当前月份（及下月模拟）自动生成，不能手动修改。</li><li>所有规划都不包含今天：今天与明天一样当作未来天数；已实现盈利按截至昨天计算。</li><li>每天的规划 = 月规划 ÷ 当月天数。截至昨天，本月凡是没有订单的日子（新加入前、中途断档都一样），都按每天的规划金额“虚拟”计入已实现，不用 0 计算，也不会因为几天没生意而要求后面补偿；有订单的日子按真实盈利。本月一笔订单都没有时，1 号到昨天全部虚拟计入。</li><li>月盈利进度 = （截至昨天已实现 + 虚拟计入 + 今天已实现）÷ 月规划；鼠标悬停显示“日均”= （月规划 − 截至昨天已实现 − 虚拟计入）÷ 剩余天数（含今天），悬停还会说明虚拟计入了几天。</li><li>进度条颜色：绿=正常，浅黄=用了虚拟计入或跨档分段，浅红=今天该会员还没有任何订单（红色优先于浅黄）。</li><li>中途跳级/降级：按每次同步记录的等级变化分段折算，降回原等级的那几天，按原等级日均计入实际；建议每天同步一次。</li><li>修改规划：双击月规划盈利打开窗口，填写金额和变更原因（必填），窗口里同时列出该会员近 4 个月的个人 / 团队增长数据供参考，并保留每次修改记录（时间、月份、前后金额、原因，永久保存、含在备份里）。留空保存=恢复按余额自动生成。有记录的单元格右上角有小圆点，悬停可看最近一次。</li><li>手动值跨月沿用：某月手动设置后，之后每个月都沿用这个值（不随余额变化），直到再次手动修改或恢复自动。</li><li>月份下拉里多出下一个月（模拟）：规划按当前余额自动生成，有手动值的沿用手动值；没有订单数据，进度显示 0%，不能在模拟月份里手动修改。</li></ul>
+   <h4>手动调整</h4>
+   <ul><li>双击该列单元格录入明细（日期、金额可为负、说明），仅作记录、不参与其他任何计算；同步不会覆盖手动调整和提成周期。</li></ul>
+   <h4 class="help-admin" data-help="proxy">代理详情</h4>
+   <ul class="help-admin" data-help="proxy"><li>输入会员账号查看个人资料、资金情况和团队经营数据；直属下级明细可用表头下拉筛选有效/无效。</li><li>双击直属下级表头的“会员账号”，复制该代理名下所有下级的 账号 / 余额 / 职级 / 日均（按日均从大到小排序）；双击单个账号只复制该账号。</li><li>圆点：绿=有效，红=无效；只有 admin 能手动改有效性。</li><li>团队净现金 = 团队累计充值 − 团队累计提现 × 0.9。</li><li>店群名称：双击左侧“店群名称”可手动设置（仅管理员）。设置后该会员和他整棵子树都继承这个名称；下级子树可单独改成新的，其下的会员再继承新的；没有设置过、也继承不到的会员为空。清空输入框则取消本人设置，改为继承上级。</li><li>本周期增长率：每月 7、17、27 号各开始一个周期（27 号起的周期到下月 6 号止）。系统为每个会员记录“成为有效的日期”（台账，随备份保存）：首次建立台账时，已经有效的会员都按“很早以前就有效”算；之后新有效的会员，按充值累计首次达到 500 的那一天（查得到就取该日，否则取同步当天）记录，所以漏同步某一天也不影响期初。增长率 =（截至基准日有效人数 − 周期开始前（7 号 0 点前）有效人数）÷ 周期开始前有效人数，均不含该代理本人；期初为 0 时分母按 1 计。基准日可调到过去查看真实的历史增长率，但早于台账建立周期的无法追溯，显示 0%。鼠标悬停可看每天新增明细。</li><li>手动标记有效/无效：只有对某会员的第一次手动调拨会改变其台账状态，之后来回调拨不再影响增长率（页面上的有效/无效显示照常变化）。</li></ul>
+   <h4 class="help-admin" data-help="configCard">染色配置</h4>
+   <ul class="help-admin" data-help="configCard"><li>染色规则沿用“鑫六福智能化办公系统”知犀脑图导出的方式：批量 A → 批量 B → 单项 1～6，按顺序匹配，命中第一条规则后停止继续匹配。</li></ul>
+   <h4 class="help-admin" data-help="cashCard">会员现金表（查询与导出）</h4>
+   <ul class="help-admin" data-help="cashCard"><li>在“指定会员”里输入账号（留空=全部）点“查询”，页面上直接显示该会员及其整个团队的现金表，列与导出一致。按他每个直属下级的子树来排序：子树里会员（默认全部注册会员）越多越靠前；勾选“仅有效”后，只统计并显示有效会员以及近 3 个自然日内注册的会员（无论是否充值），排序也按这个口径，每个子树内部保持树型顺序。默认只显示前 8 条，点“展开全部”查看其余。</li><li>时间段默认是当月 1 号 0 点到今天 23:59:59：充值、提现、充提差、团队充提差都只统计这个时间段内的（充值按到账时间，提现仅审核通过的）；账号可提金额始终是当前值；时间段内的“实际总提现”后台没有分时数据，显示“—”。把开始/结束都清空（点“清除”）则显示全生命周期。首次使用或升级后第一次按时间段查询，会重新读取一遍全部充值记录。</li><li>点击表里的账号，会以该会员为根重新查询这一级；点“返回上一级”可回到上一层。</li><li>“查询方式”选“按店群名称”：输入关键字后在下拉候选里选中一个店群（候选项=系统里手动设置过的全部店群名称，一次只能查一个），默认查该店群负责人的整棵子树；勾选“剔除独立分支”则不含下级里单独改过店群名称的分支。第一行是店群合计，其余版式、仅有效、时间段、展开/下钻都和按账号查询一致；点账号可钻取到按账号的视图并可返回。导出会按所选店群导出。表里有“所属店群”一列（继承后的有效名称，导出也有这一列）：下级里单独设置过名称的分支（如星辰下面的星海）显示它自己的名称；管理员双击该格可修改这个会员的店群名称，他的下级会随之继承，下级里单独设置过名称的分支保持原样，留空=清除本人设置改为继承上级。没有店群名称（也没有继承）的会员无法按店群查到。</li><li>“导出现金表 Excel”功能不变，仍按树型顺序导出。</li><li>列：日期（导出当天）、姓名、账号、账号可提金额（树上显示的余额 − 1000，小于 0 显示 0）、充值（总充值）、提现（总提现）、实际总提现、充提差（充值 − 提现，可为负）、团队充提差（本人 + 全部下级的充提差之和）。</li><li>一个会员一行，顺序与“树型结构预览”一致；不含虚拟根节点 root；指定会员时导出他本人和他的全部下级，团队充提差照常按其完整分支计算。</li></ul>
+   <h4 class="help-admin" data-help="queryCard">区间查询</h4>
+   <ul class="help-admin" data-help="queryCard"><li>统计该会员及其全部下级在所选时间段内的：累计充值（后台充值记录的“实际充值金额”，大于 0 才算）、累计提现（仅审核通过的“提现金额”）、注册人数（会员表里注册时间落在该时间段内的人数，含本人）。</li><li>默认时间段为今天 0 点到 24 点（北京时间）。</li></ul>
+   <h4 class="help-admin" data-help="newGuestCard">新客记录</h4>
+   <ul class="help-admin" data-help="newGuestCard"><li>功能入口右上角的 ▼ 切换到新客记录页（▲ 返回代理详情）。每次“立即同步”后自动抓取。新客 = 累计充值第一次达到 500 的那一天（“入门日”）在起始日期（默认今天）及以后的会员；也可填账号子树和更早的起始日期，点“按此条件抓取”补抓。</li><li>首充金额 = 入门日当天为止的累计充值：之前没到 500 的充值会累计进来（如昨天 300、今天 700，记 1000）；入门日当天再充会覆盖更新；一旦跨过 500，之后跨天再充不再更新（如昨天 800、今天再充 700，仍停在昨天的 800）。备注日期取入门日；备注格式为“店群名首字-日期-姓名-新客账号-推荐人账号”（例：鸿-11.19-苏琳-701515-700831），新客所在团队没有店群名称时首字用“店”。</li><li>今天有充值但累计仍不足 500 的会员，以及起始日期之后注册但没有任何充值的会员，也会显示（后者首充金额为 0），奖励栏留空、不参与复制。</li><li>奖励按首充金额：500~1200→38，1200~1600→58，1600~2600→88，2600~3600→128，3600 及以上→188；新人、推荐人各一份（推荐人为 root/111 时只有新人奖励）。</li><li>新客再次充值导致金额变化时，按最新金额覆盖原记录，并重新变为可复制。</li><li>双击“奖励”表头复制：当天首次复制全部，之后只复制未复制过的。所有记录、复制状态每天自动清零，当天内重新打开仍保留。可点“导出新客名单”导出 Excel。</li><li>充值记录会缓存在本机：首次整份读取，之后每次同步只读新增记录并重读最近 2 天（按记录 ID 去重覆盖），所以同步会快很多。</li><li>“♻ 重建缓存”：清掉订单每日汇总、充值记录缓存、新客记录和同步进度，然后重新全量拉取。手动设置的月规划盈利、有效/无效标注、手动调整、提成周期以及等级变化记录不会删除；如果缓存和后台对不上，或第一次使用想从头来，点它即可。</li></ul>
+   <h4 class="help-admin">导出与备份</h4>
+   <ul class="help-admin"><li>可导出 .zxm（可指定会员子树、可选“去0会员”（去掉余额为 0 且下级也全为 0 的）或“去无效会员”（只保留有效会员及其上级链，不会把树砍断；两项互斥）。、数据明细 Excel、现金表 Excel。</li><li>“备份全部”导出 JSON 备份文件，“恢复备份”用备份覆盖当前数据。</li></ul>
+   <h4>账号权限</h4>
+   <ul><li>admin 可使用全部功能；chensimin 默认只能同步数据并查询代理详情。</li><li>管理员点顶部“🔐 权限配置”，可以勾选哪些功能模块（数据同步面板、树形预览、数据明细、染色配置、会员现金表、区间查询、新客记录）开放给 chensimin，改动立即保存、随“备份全部数据”一起备份，chensimin 下次登录或刷新页面后生效。备份/恢复、全量重读、重建缓存以及手动修改（规划盈利、有效标记、手动调整）始终仅管理员可用。</li></ul>
+  </div>
+ </div>
+</div>
+<div class="modal-backdrop" id="cspModal">
+ <div class="modal" style="width:min(640px,100%);max-height:88vh;overflow:auto">
+  <h3>导出现金表（分表版）</h3>
+  <div id="cspBody"></div>
+  <div class="modal-actions"><button class="btn-ghost" data-on-click="cspClose()">取消</button><button class="btn-blue" data-on-click="cspExport()">导出 Excel</button></div>
+ </div>
+</div>
+<div class="modal-backdrop" id="bkModal">
+ <div class="modal" style="width:min(560px,100%)">
+  <h3>自动备份</h3>
+  <div id="bkInfo" style="line-height:1.8;font-size:14px"></div>
+  <div class="modal-actions"><button class="btn-ghost" data-on-click="bkOff()">关闭自动备份</button><button class="btn-ghost" data-on-click="bkPick()">选择备份文件夹</button><button class="btn-blue" data-on-click="bkNow()">立即备份</button><button class="btn-ghost" data-on-click="closeBk()">关闭</button></div>
+ </div>
+</div>
+<div class="modal-backdrop" id="impModal">
+ <div class="modal" style="width:min(720px,100%);max-height:92vh;overflow:auto">
+  <h3>批量导入</h3>
+  <div style="display:flex;gap:18px;margin:6px 0"><label><input type="radio" name="impType" value="team" checked data-on-change="impTypeChange()"> 店群名称</label><button class="btn-ghost" data-on-click="impTemplate()">下载模板</button></div>
+  <p id="impHelp" class="footer-note"></p>
+  <label id="impReasonBox" style="display:none;margin:6px 0">统一变更原因（行里没填原因时使用）<input type="search" id="impReason" data-on-input="impReparse()" placeholder="如：12 月统一调整"></label>
+  <input type="file" id="impFile" accept=".xlsx,.xls,.csv" data-on-change="impLoad()">
+  <div id="impPreview"></div>
+  <div class="modal-actions"><button class="btn-ghost" data-on-click="closeImp()">取消</button><button class="btn-blue" id="impApply" data-on-click="impApply()" disabled>导入</button></div>
+ </div>
+</div>
+<div class="modal-backdrop" id="adjModal">
+ <div class="modal" style="width:min(700px,100%)">
+  <h3 id="adjTitle">手动调整</h3>
+  <p>记录该会员的手动调整，金额可以是负数（如扣款）。合计仅作记录显示，不影响其他任何列。</p>
+  <div class="adj-head"><span>日期</span><span>金额</span><span>说明</span><span></span></div>
+  <div id="adjList"></div>
+  <button class="btn-ghost" data-on-click="adjAdd()">＋ 新增一条</button>
+  <div class="adj-total">合计：<b id="adjTotal">0.00</b></div>
+  <div class="form-error" id="adjError"></div>
+  <div class="modal-actions"><button class="btn-ghost" data-on-click="closeAdj()">取消</button><button class="btn-blue" data-on-click="saveAdj()">保存</button></div>
+ </div>
+</div>
+<div class="modal-backdrop" id="orphanModal">
+ <div class="modal"><h3>⚠️ 发现无法确定父节点的会员</h3><p>以下会员的“推荐所属上级”为空或在会员表中找不到。请为每个会员手动填写一个已存在的父账号；填写 <b>root</b> 可直接挂到根节点。未全部填写正确前不能继续导出。</p><div id="orphanList"></div><div class="modal-actions"><button class="btn-ghost" data-on-click="closeOrphanModal()">暂不处理</button><button class="btn-blue" data-on-click="saveOrphanParents()">确认父级并重建树</button></div></div>
+</div>
+
+<script src="lib/xlsx.full.min.js"></script>
+<script src="lib/jszip.min.js"></script>
+<script src="sync.js"></script>
+<script src="app.js"></script>
+<script src="extras.js"></script>
+<script src="confirm.js"></script>
+<script src="health.js"></script>
+<script src="cashsplit.js"></script>
+<script src="flow.js"></script>
+<script src="snapcrypto.js"></script>
+<script src="snapshot.js"></script>
+<script src="viewer.js"></script>
+</body></html>
